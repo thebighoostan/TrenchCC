@@ -1,0 +1,55 @@
+app:
+  name: TrenchCC
+  mode: aggressive
+  timezone: UTC
+
+chains:
+  solana:
+    enabled: true
+    gecko_network: solana
+    dexscreener_chain: solana
+  base:
+    enabled: true
+    gecko_network: base
+    dexscreener_chain: base
+    goplus_chain_id: "8453"
+  ethereum:
+    enabled: true
+    gecko_network: eth
+    dexscreener_chain: ethereum
+    goplus_chain_id: "1"
+
+discovery:
+  market_cap_min_usd: 20000
+  market_cap_max_usd: 60000
+  min_liquidity_usd: 8000
+  max_pool_age_hours: 72
+  min_24h_volume_usd: 1000
+  max_candidates_per_chain: 30
+
+scoring:
+  min_score: 62
+  signal_cooldown_hours: 12
+  weights:
+    liquidity: 18
+    volume: 14
+    momentum: 14
+    buyer_activity: 12
+    pool_age: 10
+    market_cap_fit: 10
+    holder_safety: 12
+    contract_safety: 10
+
+paper_trading:
+  enabled: true
+  paper_entry_usd: 100
+  max_open_positions: 8
+  stop_loss_pct: 25
+  take_profit_pct: 80
+  max_position_age_hours: 72
+
+runtime:
+  request_timeout_seconds: 15
+  requests_per_cycle: 60
+  max_alerts_per_cycle: 8
+  state_file: data/state.json
